@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 * * * *"   # 매시 17분 (UTC 기준, 1시간 간격)
   workflow_dispatch:        # Actions 화면에서 수동 실행
+    inputs:
+      test:
+        description: "시험 메시지만 발송"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -32,7 +37,7 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SITE_URL: ${{ vars.SITE_URL }}
-        run: python3 scripts/check_kev.py
+        run: python3 scripts/check_kev.py ${{ inputs.test && '--test' || '' }}
 
       - name: 이력 저장
         id: save
